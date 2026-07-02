@@ -7,7 +7,7 @@ cask "usagemeter" do
   desc "Menu-bar Claude usage tracker — local-first and private"
   homepage "https://github.com/OmerYasirOnal/UsageMeter"
 
-  depends_on macos: ">= :sequoia"
+  caveats "Requires macOS 15 (Sequoia) or later."
 
   app "UsageMeter.app"
 
