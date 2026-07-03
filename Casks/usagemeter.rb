@@ -1,6 +1,6 @@
 cask "usagemeter" do
-  version "0.2.3"
-  sha256 "6467f9457cebcc24d78096dea222b8c25daa20b7311b4160ed6dc15b674aedb3"
+  version "1.0.0"
+  sha256 "b2ee36976f053877b802e4376b83366a8874bdd13203886b17448fce3f3ae7ee"
 
   url "https://github.com/OmerYasirOnal/UsageMeter/releases/download/v#{version}/UsageMeter-macOS.zip"
   name "UsageMeter"
