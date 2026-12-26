@@ -1,18 +1,26 @@
 cask "usagemeter" do
-  version "1.3.0"
-  sha256 "0d4050b67ddb7829b51e5d7ad89e489ce3e743267cc4da6c5cbc8d2ac797dcf8"
+  version "1.4.0"
+  sha256 "fec8b4dfe78e3471ee6067b7adc7f55cc63a980e523807cdc1db3741a10c9574"
 
   url "https://github.com/OmerYasirOnal/UsageMeter/releases/download/v#{version}/UsageMeter-macOS.zip"
   name "UsageMeter"
-  desc "Menu-bar Claude usage tracker — local-first and private"
-  homepage "https://github.com/OmerYasirOnal/UsageMeter"
+  desc "Menu-bar meter for Claude, ChatGPT and AGY limits and token usage"
+  homepage "https://omeryasironal.github.io/UsageMeter/"
 
-  caveats "Requires macOS 15 (Sequoia) or later."
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on macos: :sequoia
 
   app "UsageMeter.app"
 
   zap trash: [
     "~/Library/Application Support/UsageMeter",
+    "~/Library/Caches/com.omeryasir.usagemeter",
+    "~/Library/HTTPStorages/com.omeryasir.usagemeter",
     "~/Library/Preferences/com.omeryasir.usagemeter.plist",
+    "~/Library/WebKit/com.omeryasir.usagemeter",
   ]
 end
